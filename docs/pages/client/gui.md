@@ -57,7 +57,7 @@ For `urlbase` and `upstreams`, see [Reverse Proxy](reverseProxy.md). For `ui_pas
 | :- | :- | :- | :- |
 | `bind_addr` | `DN_BIND_ADDR` | `0.0.0.0:5454` | The IP and port the client listens on. Use `0.0.0.0` for all interfaces, or `127.0.0.1:5454` to listen only on localhost, for example behind a local proxy. The client uses this address to receive Plex webhooks and Media Request commands |
 | `timeout` | `DN_TIMEOUT` | `1m` | Timeout for the web server and for requests to Notifiarr.com |
-| `retries` | `DN_RETRIES` | `4` | How many times to retry a failed request to Notifiarr.com. Cloudflare sometimes returns a 521 and a retry fixes it. `0` uses the default of 4. Use `1` to turn retrying off |
+| `retries` | `DN_RETRIES` | `4` | How many times to retry a failed request to Notifiarr.com. Cloudflare sometimes returns a 521 and a retry fixes it. `0` uses the default of 4. Use `1` for a single retry. The client makes the first try plus this many retries |
 | `no_compress` | `DN_NO_COMPRESS` | `false` | Turn off compression of payloads sent to the website |
 | `ssl_key_file` | `DN_SSL_KEY_FILE` | empty | Path to the SSL key file in PEM format |
 | `ssl_cert_file` | `DN_SSL_CERT_FILE` | empty | Path to the SSL certificate file in PEM format |
