@@ -24,7 +24,7 @@ MkDocs Material site at <https://notifiarr.wiki>. Pages live in `docs/pages/{cli
 ## Style
 
 - Match the page you edit: its headings, tables, and tone.
-- US English. Short sentences. ASCII only (markdownlint enforces it).
+- US English. Short sentences. ASCII only (no hook checks this, so keep it by hand).
 - Admonitions as the repo uses them: `!!! info`, `!!! note`, `!!! warning`, `!!! tip`, `!!! danger`, and `??? info` for collapsed.
 - Images live in `docs/assets/screenshots/<area>/` (`client`, `integrations`, `website`). Add an image only when a page references it. Reuse an existing file before adding a duplicate.
 
