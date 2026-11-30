@@ -25,7 +25,7 @@
 
 ## Voice commands
 
-Every request starts with `Alexa, ask notifer bot`. The skill name is spelled "notifier" because Alexa transcribes it more reliably that way. The examples below leave this phrase out.
+Every request starts with `Alexa, ask notifier bot`. Say "notifier", not "notifiarr": Alexa transcribes that spelling more reliably. The examples below leave this phrase out.
 
 | Say | What it does |
 | :- | :- |
