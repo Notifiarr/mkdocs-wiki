@@ -68,7 +68,7 @@ Set both `ssl_key_file` and `ssl_cert_file` to make the client listen with HTTPS
 
 | Config key | Environment variable | Description |
 | :- | :- | :- |
-| `extra_keys` | `DN_EXTRA_KEYS` | More API keys for third-party tools. The client [HTTP API](api.md) accepts them in the `X-API-Key` header, the same as the main `api_key`. The Web UI takes one key per line |
+| `extra_keys` | `DN_EXTRA_KEYS` | More API keys for third-party tools. The client [HTTP API](endpoints.md#client-http-api) accepts them in the `X-API-Key` header, the same as the main `api_key`. The Web UI takes one key per line |
 
 ##### Logging
 
