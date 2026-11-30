@@ -35,6 +35,8 @@ pre-commit run --all-files
 python3 -m pytest tests/test_site.py
 ```
 
+`requirements-dev.txt` installs `pytest` but not `pre-commit`. Install `pre-commit` yourself.
+
 CI runs both. `pytest` builds with `mkdocs build --strict`. Add a word to `.cspell.json` only when cspell flags a real term.
 
 ## Pull requests
