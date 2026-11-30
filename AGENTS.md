@@ -44,3 +44,4 @@ CI runs both. `pytest` builds with `mkdocs build --strict`. Add a word to `.cspe
 - Open the PR from a fork against `Notifiarr/mkdocs-wiki:main`.
 - Put one line in the PR body: `AI-assisted, human-reviewed before merge.`
 - Request review from `davidnewhall`.
+- Maintainers squash-merge a PR once it is approved.
