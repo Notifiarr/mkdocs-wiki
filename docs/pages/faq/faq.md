@@ -128,6 +128,10 @@ If session info is missing from notifications or the sessions notification is no
 | :- | :- | :- | :- | :- |
 | 12,000 / day 500 / hour | 24,000 / day 1,000 / hour | Unlimited | Core | Notifications |
 | All but TRaSH Sync | All | All | Core | Integrations |
-| 7 days | 14 days | Unlimited | Network | Status retention (used for the network status page to show uptime and for detail links in notifications) |
+| 7 days | 14 days | 30 days | Network | Status retention (used for the network status page to show uptime and for detail links in notifications) |
 | 14 days | 30 days | Unlimited | Plex | Session retention (used for tracking transcodes by device, app, user, media type, etc and sessions notifications) |
 | 7 days | 14 days | Unlimited | Website Status | Incident retention (used for network status page to show uptime) |
+| 5 | 10 | 40 | Clients | Clients per account |
+| 10 | 20 | 40 | Network | Monitors |
+| 3 | 5 | 10 | Discord App | Reminders |
+| 1 | 2 | 5 | Notifiers | Active platforms |
