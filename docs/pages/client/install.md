@@ -7,6 +7,18 @@ toc_depth: 1
 Click your OS in the table of contents and follow the provided directions to get the client installed.
 **Review the [After Install](afterInstall.md) page for next steps.**
 
+## Config File Location
+
+The client uses the first config file it finds. It checks the `--config` flag first, then the paths below in order.
+If it finds none, it writes a new file at a default location: `/config/notifiarr.conf` on Docker with a `/config` folder, `/etc/notifiarr/notifiarr.conf` on Synology, `~/.config/notifiarr/notifiarr.conf` on desktop Linux, `.\notifiarr.conf` on Windows, and `~/.notifiarr/notifiarr.conf` on macOS.
+
+| OS | Search order |
+| :- | :- |
+| Linux and other Unix | `./notifiarr.conf`, `~/.config/notifiarr/notifiarr.conf`, `~/.notifiarr/notifiarr.conf`, `~/.dnclient/dnclient.conf`, `/etc/notifiarr/notifiarr.conf`, `/etc/discordnotifier-client/dnclient.conf`, `/config/notifiarr.conf`, `/config/dnclient.conf`, `/usr/local/etc/notifiarr/notifiarr.conf`, `/usr/local/etc/discordnotifier-client/dnclient.conf` |
+| FreeBSD, NetBSD, OpenBSD | `/usr/local/etc/notifiarr/notifiarr.conf`, `/usr/local/etc/discordnotifier-client/dnclient.conf`, `/etc/notifiarr/notifiarr.conf`, `/etc/discordnotifier-client/dnclient.conf`, `~/.dnotifiarr/notifiarr.conf`, `~/.dnclient/dnclient.conf`, `./notifiarr.conf` |
+| macOS | `/usr/local/etc/notifiarr/notifiarr.conf`, `/usr/local/etc/discordnotifier-client/dnclient.conf`, `/etc/notifiarr/notifiarr.conf`, `/etc/discordnotifier-client/dnclient.conf`, `~/.notifiarr/notifiarr.conf`, `~/.dnclient/dnclient.conf`, `./notifiarr.conf` |
+| Windows | `~\.notifiarr\notifiarr.conf`, `C:\ProgramData\notifiarr\notifiarr.conf`, `.\notifiarr.conf` |
+
 ## Linux
 
 - Linux repository hosting provided by

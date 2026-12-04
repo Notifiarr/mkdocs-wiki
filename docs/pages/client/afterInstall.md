@@ -210,6 +210,7 @@ Use at least 9 characters.
 | `webauth` | Turns off the login form and trusts your auth proxy. The proxy must send the `x-webauth-user` header |
 | `webauth:header-name` | The same, with a custom header such as `webauth:remote-user` |
 | `noauth` | Turns off authentication. Not recommended, and it needs `upstreams` set |
+| `disabled` | Turns the Web UI off |
 | Not set | The password is the API key |
 
 The client encrypts a plain `password` or `username:password` value when it starts. Changing the password in the Web UI also encrypts it, which is the recommended way.

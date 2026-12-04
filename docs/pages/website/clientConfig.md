@@ -34,7 +34,7 @@ When you open the client settings you will see:
 4. This is the connection status, if it isn't green then the site can not reach the client. See [Errors](#errors) below.
 5. Use this client for timers that are not part of a specific integration (non client integrated timers, daily overview posts for example)
 6. Client triggers: If the URL is provided, you can trigger the client to run any of these actions by clicking the cloud icon
-7. Save button: Once done, click this and it will update all your settings. If a URL is provided it will trigger the client to fetch the new settings right then. If no URL is provided then you can restart the client manually to pull the changed settings or wait 5 minutes for the client poller to request any changed settings and update
+7. Save button: Once done, click this and it will update all your settings. If a URL is provided it will trigger the client to fetch the new settings right then. If no URL is provided then you can restart the client manually to pull the changed settings or wait about 4 minutes for the client poller to request any changed settings and update
 8. If a duplicate client appears (user change, hostname change, etc.), merge the new client into the old one — all settings copy over and the old entry is removed
 9. If you no longer have the client installed on a specific hostname, you can remove it
 
