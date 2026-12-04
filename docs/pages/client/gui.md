@@ -85,6 +85,7 @@ Set both `ssl_key_file` and `ssl_cert_file` to make the client listen with HTTPS
 
 | Config key | Environment variable | Default | Description |
 | :- | :- | :- | :- |
+| `client_name` | `DN_CLIENT_NAME` | System hostname | The name the client reports to Notifiarr.com as its hostname. Set it so a container rebuild does not create a new client. The client saves the system hostname here the first time it writes the config file |
 | `serial` | `DN_SERIAL` | `false` | Set to `true` to use fewer threads when polling apps. It spreads CPU use out and lowers memory use |
 
 ### Insights

@@ -24,6 +24,7 @@
 - `Updates` - Receive a notification when the application updates
 - `Upgrade` - Receive a notification when **upgraded** media is successfully imported
 - `Health Check` - Receive a notification when the application reports an issue
+- `Health Restored` - Receive a notification when a health issue is resolved
 - `Database Backup` - Receive a notification when a backup occurs
 - `Database Corrupt` - Monitor backups for corruption and size loss
 - `Album Delete` - Be notified when an album is deleted
