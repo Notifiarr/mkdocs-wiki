@@ -1,7 +1,7 @@
 # Prowlarr
 
 !!! info
-     This integration is for setting up discord notifications for Prowlarr
+    This integration is for setting up discord notifications for Prowlarr
 
 ## Trigger options
 

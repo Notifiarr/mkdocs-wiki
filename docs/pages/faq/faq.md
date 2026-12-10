@@ -79,7 +79,7 @@ The site marks these as `Client Used: Yes, Required: No` on the Manage Integrati
 - [See this post in the Plex Forums](https://support.plex.tv/articles/204059436-finding-an-authentication-token-x-plex-token/)
 
 !!! info
-     The Plex Token is required for the Notifiarr Client to send commands to Plex
+    The Plex Token is required for the Notifiarr Client to send commands to Plex
 
 ### Connection
 

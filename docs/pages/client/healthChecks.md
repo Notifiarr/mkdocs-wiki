@@ -5,7 +5,7 @@ You can configure an unlimited number of service checks in the Notifiarr
 Client. These checks can check URLs for specific response codes, look for
 running processes, check TCP ports, or ping hosts.
 
-!!!warning "Enable Network Integration"
+!!! warning "Enable Network Integration"
     - This client feature sends reports to the [website] using the *Network Integration*.
     - Make sure you enable that Integration on the website and choose a chat channel for notifications.
 
@@ -20,7 +20,7 @@ An instance is just an application like Radarr or Transmission. When you add the
 all you need to do is choose a *Check Interval* duration. That determines how often the
 client checks the instance's health.
 
-!!!danger "Assumptions"
+!!! danger "Assumptions"
     Some of the automatic service checks may set the HTTP expect code to something other
     than 200 / OK. This is normal. There are few configurations for the automatic service
     checks, most settings are hard coded assumptions. The [test buttons] in the Web UI
@@ -64,7 +64,7 @@ how to configure a service check.
 
 ![Monitoring Page](./images/monitoring.png){ width="250" align="right" }
 
-!!!info "Website Configuration"
+!!! info "Website Configuration"
     Configure the notifications chat channel, which role gets pinged, and a few
     other notification settings in the **Network Integration** on the [website].
 

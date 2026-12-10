@@ -1,7 +1,7 @@
 # GitHub
 
-!!!info
-     This integration allows for notifications from public and private GitHub repositories.
+!!! info
+    This integration allows for notifications from public and private GitHub repositories.
 
 ---
 
@@ -61,5 +61,5 @@ Set a default server and channel for an entire organization. Individual triggers
 
 ![instructions.png](../../assets/screenshots/integrations/github/instructions.png)
 
-!!!note
-     This is how you add the webhook to GitHub and then how you add the organization in the GitHub integration
+!!! note
+    This is how you add the webhook to GitHub and then how you add the organization in the GitHub integration

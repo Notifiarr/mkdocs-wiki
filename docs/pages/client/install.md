@@ -5,7 +5,14 @@ toc_depth: 1
 # Notifiarr Client Installation
 
 Click your OS in the table of contents and follow the provided directions to get the client installed.
-**Review the [After Install](afterInstall.md) page for next steps.**
+
+!!! warning "First run: finish setup"
+    Installing is not enough. The client needs your API key to connect to Notifiarr.com, and each client is identified by its hostname.
+    After the client starts for the first time, do the steps on the [After Install](afterInstall.md) page:
+
+    1. Enter your API key.
+    1. Set a static hostname.
+    1. Log in to the Web UI.
 
 ## Config File Location
 

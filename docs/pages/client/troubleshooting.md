@@ -72,10 +72,22 @@ bunzip2 /path/to/notifiarr.conf.bz
 
 ## Forgotten Passwords
 
+!!! warning "Resetting replaces your local password"
+    `--reset` generates a new random password for the `admin` user and saves it, encrypted, as `ui_password` in the config file.
+    It also blanks the `ssl_cert_file` and `ssl_key_file` settings, so re-add them afterward if you use built-in SSL.
+    You only need a reset if you cannot log in with your Notifiarr.com email and password.
+
+!!! tip "Try your Notifiarr.com login first"
+    The Web UI also accepts your **Notifiarr.com email address and password**.
+    If that works, skip the reset and set a local password on the *Trust Profile* page.
+
 ### Fresh Installs
 
-Execute the below command to print the unencrypted first-start password.
-**This only works for brand new installations.**
+!!! note "Brand new installations only"
+    Use this only before you have set or changed a password.
+    Any other time, use the reset steps below.
+
+Print the first-start password from the config file:
 
 ```bash
 # Fix the path yourself:
@@ -85,39 +97,33 @@ grep ui_password  /path/to/notifiarr/notifiarr.conf
 grep ui_password  /mnt/user/appdata/Notifiarr/notifiarr.conf
 ```
 
-### Linux & FreeBSD
+### Reset the Password
 
-- Run these commands to reset the password and restart the application.
+!!! danger "Run the reset as the user that owns the config file"
+    The reset rewrites the config file. Add `-c /path/to/notifiarr.conf` if the file is not in the default location.
 
-```bash
-# Reset password.
-notifiarr --reset
-# Restart client (linux).
-systemctl restart notifiarr
-```
+!!! info "Reset on Linux & FreeBSD"
+    1. Run `notifiarr --reset`.
+    1. Find the line `New 'admin' user password: <password>` in the output and copy the password.
+    1. Restart the client: `systemctl restart notifiarr`.
+    1. Open the Web UI and log in with username `admin` and the copied password.
 
-### Windows
+!!! info "Reset on Windows"
+    1. Open a terminal in the install folder and run `notifiarr.exe --reset`.
+    1. Find the line `New 'admin' user password: <password>` in the output and copy the password.
+    1. Restart the application.
+    1. Open the Web UI and log in with username `admin` and the copied password.
 
-- Run this command, and then restart the application.
+!!! info "Reset on Docker & Unraid"
+    1. In your host terminal (console or ssh), with the container running, run `docker exec Notifiarr /notifiarr --reset`.
+       If your container is named `notifiarr`, use the lowercase name.
+    1. Find the line `New 'admin' user password: <password>` in the output and copy the password.
+    1. Reload the client: `docker kill --signal=HUP Notifiarr`.
+    1. Open the Web UI and log in with username `admin` and the copied password.
 
-```bash
-notifiarr.exe --reset
-```
-
-### Docker & Unraid
-
-- Run these two commands in your host system's terminal (console or ssh) while the Notifiarr container is running.
-   *If your container is named `notifiarr` then replace `Notifiarr` with the lowercase version.*
-
-```bash
-docker exec Notifiarr /notifiarr --reset
-docker kill --signal=HUP Notifiarr
-```
-
-!!! note "About Reset"
-    The `--reset` command creates a local admin password as a recovery fallback. This is only needed if you can't login with your Notifiarr.com credentials. After reset, login with username `admin` and the generated password.
-
-- If you still can't login, restart the container.
+After a successful reset the command prints `Writing Config File: <path>` and exits.
+The Web UI shows no message about the reset.
+If you still cannot log in, restart the client (or the container).
 
 ### Change the Reset Password
 

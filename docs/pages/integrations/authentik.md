@@ -1,7 +1,7 @@
 # Authentik
 
 !!! info
-     This integration is for setting up discord notifications for Authentik
+    This integration is for setting up discord notifications for Authentik
 
 ---
 
@@ -21,7 +21,7 @@
 ## Instructions
 
 !!! info "Authentik Notifications"
-     Detailed wiki for [Authentik Notifications](https://docs.goauthentik.io/docs/sys-mgmt/events/notifications)
+    Detailed wiki for [Authentik Notifications](https://docs.goauthentik.io/docs/sys-mgmt/events/notifications)
 
 ![instructions.png](../../assets/screenshots/integrations/authentik/instructions.png)
 
