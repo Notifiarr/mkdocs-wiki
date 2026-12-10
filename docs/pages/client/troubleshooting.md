@@ -73,7 +73,7 @@ bunzip2 /path/to/notifiarr.conf.bz
 ## Forgotten Passwords
 
 !!! warning "Resetting replaces your local password"
-    `--reset` generates a new random password for the `admin` user and saves it, encrypted, as `ui_password` in the config file.
+    `--reset` generates a new random password for the `admin` user and saves it, encrypted, as `ui_password` in the config file. It makes a backup of the config file first.
     It also blanks the `ssl_cert_file` and `ssl_key_file` settings, so re-add them afterward if you use built-in SSL.
     You only need a reset if you cannot log in with your Notifiarr.com email and password.
 
@@ -83,19 +83,9 @@ bunzip2 /path/to/notifiarr.conf.bz
 
 ### Fresh Installs
 
-!!! note "Brand new installations only"
-    Use this only before you have set or changed a password.
-    Any other time, use the reset steps below.
-
-Print the first-start password from the config file:
-
-```bash
-# Fix the path yourself:
-grep ui_password  /path/to/notifiarr/notifiarr.conf
-
-# Unraid usually:
-grep ui_password  /mnt/user/appdata/Notifiarr/notifiarr.conf
-```
+!!! note "No local password on a new install"
+    A new config file leaves `ui_password` empty. When it is unset, the Web UI password is your API key.
+    You can also log in with your **Notifiarr.com email address and password**.
 
 ### Reset the Password
 
@@ -124,6 +114,7 @@ grep ui_password  /mnt/user/appdata/Notifiarr/notifiarr.conf
 After a successful reset the command prints `Writing Config File: <path>` and exits.
 The Web UI shows no message about the reset.
 If you still cannot log in, restart the client (or the container).
+The reload (restart, or `HUP` on Docker) is what makes the client read the new password from the config file.
 
 ### Change the Reset Password
 
