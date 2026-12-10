@@ -5,8 +5,8 @@ toc_depth: 2
 # Notifiarr Client After Install
 
 !!! warning "First run"
-    The client needs your Global API key before it can connect to Notifiarr.com.
-    Enter it when the app prompts you, or set it in the config file, then log in to the Web UI.
+    Until the client has a valid Global API key, the Web UI only lets you enter that key.
+    The client opens the Web UI in your browser when it starts without a valid key. Enter the key there, or set it in the config file, then log in to the Web UI.
     See [Web UI](#web-ui) below.
 
 Do these things:

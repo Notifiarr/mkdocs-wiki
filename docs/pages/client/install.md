@@ -7,7 +7,7 @@ toc_depth: 1
 Click your OS in the table of contents and follow the provided directions to get the client installed.
 
 !!! warning "First run: finish setup"
-    Installing is not enough. The client needs your API key to connect to Notifiarr.com, and each client is identified by its hostname.
+    Installing is not enough. Until you enter a valid API key, the Web UI only lets you enter the key, and each client is identified by its hostname.
     After the client starts for the first time, do the steps on the [After Install](afterInstall.md) page:
 
     1. Enter your API key.
