@@ -11,8 +11,8 @@ Click your OS in the table of contents and follow the provided directions to get
     After the client starts for the first time, do the steps on the [After Install](afterInstall.md) page:
 
     1. Enter your API key.
-    1. Set a static hostname.
     1. Log in to the Web UI.
+    1. Set a static hostname.
 
 ## Config File Location
 
