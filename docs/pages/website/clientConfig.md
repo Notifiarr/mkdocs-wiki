@@ -63,7 +63,7 @@ The info section at the top of each client tab displays:
 ## Commands
 
 !!! info "Subscribers Only"
-     This is a **subscriber** feature. Non-subscribers can add and run commands from the local client. Site-side automation (auto-trigger on notifications) is a subscriber feature.
+    This is a **subscriber** feature. Non-subscribers can add and run commands from the local client. Site-side automation (auto-trigger on notifications) is a subscriber feature.
 
 ### Client
 

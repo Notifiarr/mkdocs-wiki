@@ -9,7 +9,7 @@ By sending them through this integration you can keep track of how many it has s
 
 ## Payload field breakdown
 
-!!! note
+!!! warning "Remove the comments"
     The comments in the block below are for documentation only and must be removed before sending.
 
 ```jsonc

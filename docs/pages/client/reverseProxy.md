@@ -16,7 +16,7 @@ it is recommended that you put it behind a reverse proxy if you're going to expo
   but change it if you serve this app from a subfolder like `/notifiarr`.
     - You can also set this with the `DN_URLBASE` environment variable.
 
-!!! info "WebSocket Support"
+!!! warning "WebSocket Support"
     The Notifiarr client Web UI uses WebSocket connections. Your reverse proxy configuration
     must include the `Upgrade` and `Connection` headers for the UI to function correctly.
     The examples below include these headers.

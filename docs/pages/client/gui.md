@@ -25,7 +25,7 @@ please reach out on [Discord](https://notifiarr.com/discord), or
 [open a new Issue](https://github.com/Notifiarr/notifiarr/issues/new) on GitHub.
 We encourage and appreciate your feedback!
 
-!!!warning "Client Configuration"
+!!! warning "Client Configuration"
     Find the primary configuration documentation in the Web UI.
 
 ## Navigation

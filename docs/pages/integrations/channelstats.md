@@ -1,6 +1,6 @@
 # Channel stats
 
-!!! Prerequisites
+!!! info "Prerequisites"
     This integration requires both a [client](https://notifiarr.wiki/pages/client/install/) setup and the configuration of the [dashboard](https://notifiarr.wiki/pages/integrations/dashboard/) integration, as the channel stats will pull data from there.
 
 !!! info

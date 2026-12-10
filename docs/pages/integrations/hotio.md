@@ -1,7 +1,7 @@
 # Hotio
 
 !!! info
-     This integration allows for notifications from Hotio.
+    This integration allows for notifications from Hotio.
 
 ## Currently supported
 
@@ -54,4 +54,4 @@ There are three trigger states for Pullio, each with its own settings:
 The compose entry to enable Notifiarr with Pullio
 
 !!! note
-     for images: If you do not specify an avatar image in the app compose one will be used from the site so you do not have to worry about image hosting sites.
+    for images: If you do not specify an avatar image in the app compose one will be used from the site so you do not have to worry about image hosting sites.

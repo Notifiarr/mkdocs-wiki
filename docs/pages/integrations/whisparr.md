@@ -1,9 +1,9 @@
 # Whisparr
 
 !!! info
-     This integration is for setting up discord notifications for Whisparr
+    This integration is for setting up discord notifications for Whisparr
 
-!!! Warning "Whisparr"
+!!! warning "Whisparr"
     **NSFW content will not be shown**
 
 ## Trigger options

@@ -60,4 +60,4 @@ Reaction example:
 1. Test the notification from Notifiarr to Discord
 
 !!! note
-     This will ensure your server, channel and permissions are set properly in Discord
+    This will ensure your server, channel and permissions are set properly in Discord

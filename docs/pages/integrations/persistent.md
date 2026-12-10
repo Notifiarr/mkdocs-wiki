@@ -1,7 +1,7 @@
 # Persistent
 
 !!! info
-     This integration keeps a persistent message at the bottom of a channel. When a new post arrives, the bot deletes its previous persistent message and re-posts it so it stays at the bottom.
+    This integration keeps a persistent message at the bottom of a channel. When a new post arrives, the bot deletes its previous persistent message and re-posts it so it stays at the bottom.
 
 !!! warning "Required Permission"
     The bot needs the **Manage Messages** permission in any channels used for persistent messages.

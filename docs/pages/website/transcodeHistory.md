@@ -5,7 +5,8 @@ Transcode History is a history of all Plex Streams Notifiarr received from your 
 !!! note
     The Plex integration must be active for this page to function. It pulls information from Play, Pause, and Session triggers.
 
-It is required that you have a Notifiarr Profile retention of 1 or more days to see this data.
+!!! warning "Profile retention"
+    Your Notifiarr Profile retention must be 1 or more days, or this page shows no data.
 
 ## Summary
 

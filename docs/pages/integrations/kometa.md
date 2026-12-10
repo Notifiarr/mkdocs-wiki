@@ -3,7 +3,7 @@
 ## Webhook Types
 
 !!! info
-     This integration can send 6 webhooks. You can either activate them by ticking the on/off buttons or clicking on the gear icon where you can pick your notifications’ colours as well.
+    This integration can send 6 webhooks. You can either activate them by ticking the on/off buttons or clicking on the gear icon where you can pick your notifications’ colours as well.
 
 ![notifiarr_pmm_toggles.png](../../assets/screenshots/integrations/plexmetamanger/notifiarr_pmm_toggles.png)
 

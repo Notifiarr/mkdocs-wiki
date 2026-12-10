@@ -4,6 +4,11 @@ toc_depth: 2
 
 # Notifiarr Client After Install
 
+!!! warning "First run"
+    The client needs your Global API key before it can connect to Notifiarr.com.
+    Enter it when the app prompts you, or set it in the config file, then log in to the Web UI.
+    See [Web UI](#web-ui) below.
+
 Do these things:
 
 1. [Log into the Web UI](#web-ui) to configure the client.
@@ -45,7 +50,7 @@ Some examples of how to do that:
 - Unraid users add `-h notifiarr` to `Extra Parameters`.
 - Kubernetes hostnames are automatically determined based on the pod name.
 
-!!!note
+!!! warning "Set a static hostname"
     Failure to set a hostname will result in duplicate clients that need to be
     [fixed once a hostname is set](../website/clientConfig.md#resolving-duplicate-clients).
     **Restart the client if you set or change the hostname.**
@@ -111,7 +116,7 @@ sends all its webhooks through the client. We do this because Plex can get overz
 much data it sends. The client can buffer these webhooks and filter duplicate notifications.
 It also checks the Plex API for sessions after it gets a webhook so it can provide richer notifications.
 
-!!!info "Plex Token"
+!!! info "Plex Token"
     You must configure the Plex URL and
     [Plex Token](https://support.plex.tv/articles/204059436-finding-an-authentication-token-x-plex-token/)
     in the client Web UI *Media Apps* page for this to work.
@@ -189,9 +194,9 @@ The following snapshot capabilities are configured on the Notifiarr.com website 
 
 ![Profile Page](./images/profile.png){ width="250" align="right" }
 
-- **This is your after install check list.**
+!!! tip "After install checklist"
+    This is the list of things to do first. It does not cover everything.
 
-It does not cover everything, but it's the things you should get done first.
 You should definitely check out the stuff above though, a lot of it is important prerequisites.
 
 ### Set a password
@@ -230,7 +235,7 @@ You may optionally add Services, HTTP and Debug log files. These are not strictl
 
 ### Configure Apps
 
-!!!info "Test Button"
+!!! info "Test Button"
     Click the Test button while adding instances. Make sure it works. The test button is
     the green double-check mark button next to the URL.
 
