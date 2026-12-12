@@ -289,7 +289,7 @@ Set the credentials either way:
 The [TRaSH](../integrations/trash.md) sync needs the client to reach each synced app.
 
 - The client syncs an app instance only when it has a URL, an API key, and a Request Timeout that is not negative. A negative Request Timeout disables the instance.
-- The website sends the sync interval. With no interval the client sets no timer. With an interval, each instance gets up to 5 seconds of random delay.
+- The website sends the sync interval. With no interval the client sets no timer. With an interval, each synced instance gets up to 5 seconds of random delay. A synced instance is an enabled one the website lists for the sync.
 - The Lidarr sync trigger returns `501 Lidarr sync is not implemented.`
 - If the Sonarr custom formats request returns an invalid status code, the client passes that error to the website. The website uses it to detect Sonarr v3.
 
