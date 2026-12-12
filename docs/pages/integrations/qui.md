@@ -88,7 +88,7 @@ Each trigger has the following options:
 
 ## Instructions
 
-1. In qui, go to Settings → General Settings → Notifications and add a notification URL that starts with `notifiarrapi://`. The URL is `notifiarrapi://` followed by your API key. The Notifiarr qui integration page shows it, and an integration-specific key is recommended
+1. In qui, go to Settings &rarr; Notifications and add a notification URL that starts with `notifiarrapi://`. The URL is `notifiarrapi://` followed by your API key. The Notifiarr qui integration page shows it, and an integration-specific key is recommended
 2. Enable the triggers you want on the Notifiarr website
 3. Customize the optional notification fields for each trigger
 4. Test the notification to ensure it is working
