@@ -42,7 +42,7 @@ Each trigger has the following options:
 
 ## Instructions
 
-1. This requires DSM 7.2 or later. In DSM go to Control Panel → Notifications → Webhooks and click **Add**
+1. This requires DSM 7.2 or later. In DSM go to Control Panel &rarr; Notifications &rarr; Webhooks and click **Add**
 2. Pick `Custom` for the provider and `All` for the rule, then click Next
 3. Set the name to `Notifiarr` and the subject to `host=%HOSTNAME%`. Copy the webhook URL from the Notifiarr Synology integration page into the `Webhook URL` field. Tick the option to send notifications in English, then click Next
 4. Set the method to `POST` and the content type to `application/json`, then click Apply
