@@ -225,7 +225,7 @@ A sample docker compose file may be found
 1. Mount any volumes you want to report storage space for.
     1. Where you mount it sets the 'name'. e.g. `/mnt/nas/data:/synonas`
 
-Logged-in user counts need `/var/run/utmp` on the host. Add `-v /var/run/utmp:/var/run/utmp` only when that path is a file. Ubuntu 25.04 and later, including 26.04 LTS, and Debian 13 do not create `/run/utmp`. If the mapping is present and the host path is missing, Docker creates a directory there and the container can fail to start. See [troubleshooting](troubleshooting.md#docker-will-not-start-varrunutmp).
+Logged-in user counts need host session data. On systemd hosts, including Ubuntu 26.04, mount `/run/systemd/sessions`. Omit that mapping if the directory does not exist. On hosts that still provide `/var/run/utmp` as a file, that mapping also works. Ubuntu 25.04 and later, including 26.04 LTS, and Debian 13 do not create `/run/utmp`. If a missing host path is mapped, Docker creates a directory there and the container can fail to start. See [troubleshooting](troubleshooting.md#docker-will-not-start-varrunutmp).
 
 !!! warning "Static Hostname"
     Why `-h notifiarr` ?
@@ -236,7 +236,8 @@ Logged-in user counts need `/var/run/utmp` on the host. Add `-v /var/run/utmp:/v
 docker pull golift/notifiarr
 docker run --name Notifiarr -h notifiarr --restart unless-stopped \
     --privileged -p 5454:5454 -v /path/to/notifiarrconfig/:/config \
-    -v /etc/machine-id:/etc/machine-id golift/notifiarr
+    -v /etc/machine-id:/etc/machine-id \
+    -v /run/systemd/sessions:/run/systemd/sessions:ro golift/notifiarr
 docker logs Notifiarr
 ```
 
@@ -250,6 +251,7 @@ but it's not recommended and only for advanced-needs.
 docker pull golift/notifiarr
 docker run --hostname $(hostname) -d --privileged \
   -v /etc/machine-id:/etc/machine-id \
+  -v /run/systemd/sessions:/run/systemd/sessions:ro \
   -e "DN_API_KEY=abcdef-12345-bcfead-43312-bbbaaa-123" \
   -e "DN_SONARR_0_URL=http://localhost:8989" \
   -e "DN_SONARR_0_API_KEY=kjsdkasjdaksdj" \
@@ -270,6 +272,7 @@ docker run --name Notifiarr -h notifiarr --restart unless-stopped \
     --gpus all --privileged -p 5454:5454 \
     -v /path/to/notifiarrconfig/:/config \
     -v /etc/machine-id:/etc/machine-id \
+    -v /run/systemd/sessions:/run/systemd/sessions:ro \
     golift/notifiarr:cuda
 ```
 
