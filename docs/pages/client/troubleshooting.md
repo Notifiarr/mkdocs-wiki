@@ -61,8 +61,8 @@ When that host path is missing, Docker creates a directory in its place. The con
 1. Recreate the container.
 
 Snapshots hide the user count when neither utmp nor logind session files are available.
-On systemd hosts, mount `/run/systemd/sessions` read-only to restore Docker user counts.
-If the host still has `/var/run/utmp` as a file, that mapping also restores the count.
+On Ubuntu 25.04 and later, including 26.04 LTS, and Debian 13, mount `/run/systemd/sessions` read-only to restore Docker user counts.
+On Ubuntu 24.04 LTS and earlier, Unraid, and other hosts where `/var/run/utmp` is still a file, that mapping restores the count.
 
 ## Duplicate Clients
 
