@@ -221,9 +221,11 @@ A sample docker compose file may be found
 1. Mount an empty `/config` folder and the application will automatically write the config file there.
 1. Pull the image from docker hub or ghcr and run it.
 1. You must enable `privileged` to use `smartctl` (`monitor_drives`) and/or `MegaCli` (`monitor_raid`).
-1. Map the `/var/run/utmp` volume if you want to count users.
+1. Map `/etc/machine-id` so the client can keep a stable host ID.
 1. Mount any volumes you want to report storage space for.
     1. Where you mount it sets the 'name'. e.g. `/mnt/nas/data:/synonas`
+
+Logged-in user counts need `/var/run/utmp` on the host. Add `-v /var/run/utmp:/var/run/utmp` only when that path is a file. Ubuntu 25.04 and later, including 26.04 LTS, and Debian 13 do not create `/run/utmp`. If the mapping is present and the host path is missing, Docker creates a directory there and the container can fail to start. See [troubleshooting](troubleshooting.md#docker-will-not-start-varrunutmp).
 
 !!! warning "Static Hostname"
     Why `-h notifiarr` ?
@@ -234,7 +236,7 @@ A sample docker compose file may be found
 docker pull golift/notifiarr
 docker run --name Notifiarr -h notifiarr --restart unless-stopped \
     --privileged -p 5454:5454 -v /path/to/notifiarrconfig/:/config \
-    -v /var/run/utmp:/var/run/utmp -v /etc/machine-id:/etc/machine-id golift/notifiarr
+    -v /etc/machine-id:/etc/machine-id golift/notifiarr
 docker logs Notifiarr
 ```
 
@@ -247,7 +249,6 @@ but it's not recommended and only for advanced-needs.
 ```shell
 docker pull golift/notifiarr
 docker run --hostname $(hostname) -d --privileged \
-  -v /var/run/utmp:/var/run/utmp \
   -v /etc/machine-id:/etc/machine-id \
   -e "DN_API_KEY=abcdef-12345-bcfead-43312-bbbaaa-123" \
   -e "DN_SONARR_0_URL=http://localhost:8989" \
@@ -268,7 +269,7 @@ GPU snapshots run `nvidia-smi` on the host. The client does **not** use the CUDA
 docker run --name Notifiarr -h notifiarr --restart unless-stopped \
     --gpus all --privileged -p 5454:5454 \
     -v /path/to/notifiarrconfig/:/config \
-    -v /var/run/utmp:/var/run/utmp -v /etc/machine-id:/etc/machine-id \
+    -v /etc/machine-id:/etc/machine-id \
     golift/notifiarr:cuda
 ```
 
