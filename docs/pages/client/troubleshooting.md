@@ -60,7 +60,7 @@ When that host path is missing, Docker creates a directory in its place. The con
 
 1. Recreate the container.
 
-Snapshots hide the user count when the file is not mounted. Native installs on these releases can still count users through systemd-logind.
+Snapshots hide the user count when the file is not mounted.
 If the host still has `/var/run/utmp` as a file, you can add the mapping back to restore Docker user counts.
 
 ## Duplicate Clients
