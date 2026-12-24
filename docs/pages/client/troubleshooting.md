@@ -35,11 +35,33 @@ Then match the error:
 Template items to check while you are in the editor:
 
 - *Extra Parameters* should only hold `-h notifiarr`. Any other value is passed straight to `docker run`, and its error shows in the output above.
-- Keep the `/config` path, `/etc/machine-id`, and `/var/run/utmp` mappings from the template. See [Install](install.md).
+- Keep the `/config` path and `/etc/machine-id` mappings from the template. See [Install](install.md).
 
 Sources: [Unraid Docker troubleshooting](https://docs.unraid.net/unraid-os/troubleshooting/common-issues/docker-troubleshooting/),
 Unraid forum threads [177037](https://forums.unraid.net/topic/177037-completely-screwed-up-ran-new-permissions-on-every-share-including-appdata-now-no-containers-work-with-execution-error-bad-parameter-message/)
 and [131566](https://forums.unraid.net/topic/131566-docker-container-starting-problem-error-execution-error-bad-parameter/).
+
+## Docker will not start: `/var/run/utmp`
+
+<a id="docker-will-not-start-varrunutmp"></a>
+
+Ubuntu 25.04 and later, including 26.04 LTS, and Debian 13 no longer create `/run/utmp`.
+Older Notifiarr Docker examples bind-mount `/var/run/utmp` so snapshots can count logged-in users.
+When that host path is missing, Docker creates a directory in its place. The container then fails with a file or directory mount error. Creating the file by hand works until the next reboot, because `/run` is a temporary filesystem.
+
+1. Remove the `/var/run/utmp` volume mapping from the container or compose file.
+1. Stop the container. If Docker already created a directory at `/run/utmp` or `/var/run/utmp`, remove that directory:
+
+    ```bash
+    ls -ld /run/utmp /var/run/utmp
+    # If the path is a directory:
+    sudo rmdir /run/utmp
+    ```
+
+1. Recreate the container.
+
+Snapshots hide the user count when the file is not mounted.
+If the host still has `/var/run/utmp` as a file, you can add the mapping back to restore Docker user counts.
 
 ## Duplicate Clients
 
