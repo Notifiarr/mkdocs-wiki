@@ -225,18 +225,37 @@ A sample docker compose file may be found
 1. Mount any volumes you want to report storage space for.
     1. Where you mount it sets the 'name'. e.g. `/mnt/nas/data:/synonas`
 
-Logged-in user counts need `/var/run/utmp` on the host. Add `-v /var/run/utmp:/var/run/utmp` only when that path is a file. Ubuntu 25.04 and later, including 26.04 LTS, and Debian 13 do not create `/run/utmp`. If the mapping is present and the host path is missing, Docker creates a directory there and the container can fail to start. See [troubleshooting](troubleshooting.md#docker-will-not-start-varrunutmp).
+Logged-in user counts need host session data. Use one of these mappings:
+
+- Ubuntu 24.04 LTS and earlier, Unraid, and other hosts where `/var/run/utmp` is a file: `-v /var/run/utmp:/var/run/utmp`
+- Ubuntu 25.04 and later, including 26.04 LTS, and Debian 13: `-v /run/systemd/sessions:/run/systemd/sessions:ro`
+
+Those newer releases do not create `/run/utmp`. If a missing host path is mapped, Docker creates a directory there and the container can fail to start. See [troubleshooting](troubleshooting.md#docker-will-not-start-varrunutmp).
 
 !!! warning "Static Hostname"
     Why `-h notifiarr` ?
     You MUST [set a static hostname](afterInstall.md#hostname).
     Each client is identified by hostname.
 
+Ubuntu 24.04 LTS and earlier, Unraid, and other hosts with `/var/run/utmp`:
+
 ```bash
 docker pull golift/notifiarr
 docker run --name Notifiarr -h notifiarr --restart unless-stopped \
     --privileged -p 5454:5454 -v /path/to/notifiarrconfig/:/config \
-    -v /etc/machine-id:/etc/machine-id golift/notifiarr
+    -v /etc/machine-id:/etc/machine-id \
+    -v /var/run/utmp:/var/run/utmp golift/notifiarr
+docker logs Notifiarr
+```
+
+Ubuntu 25.04 and later, including 26.04 LTS, and Debian 13:
+
+```bash
+docker pull golift/notifiarr
+docker run --name Notifiarr -h notifiarr --restart unless-stopped \
+    --privileged -p 5454:5454 -v /path/to/notifiarrconfig/:/config \
+    -v /etc/machine-id:/etc/machine-id \
+    -v /run/systemd/sessions:/run/systemd/sessions:ro golift/notifiarr
 docker logs Notifiarr
 ```
 
@@ -246,10 +265,27 @@ You can find all the environment variables in the client's Web UI.
 You can run the app without a config file like this,
 but it's not recommended and only for advanced-needs.
 
+Ubuntu 24.04 LTS and earlier, Unraid, and other hosts with `/var/run/utmp`:
+
 ```shell
 docker pull golift/notifiarr
 docker run --hostname $(hostname) -d --privileged \
   -v /etc/machine-id:/etc/machine-id \
+  -v /var/run/utmp:/var/run/utmp \
+  -e "DN_API_KEY=abcdef-12345-bcfead-43312-bbbaaa-123" \
+  -e "DN_SONARR_0_URL=http://localhost:8989" \
+  -e "DN_SONARR_0_API_KEY=kjsdkasjdaksdj" \
+  golift/notifiarr
+docker logs <container id from docker run>
+```
+
+Ubuntu 25.04 and later, including 26.04 LTS, and Debian 13:
+
+```shell
+docker pull golift/notifiarr
+docker run --hostname $(hostname) -d --privileged \
+  -v /etc/machine-id:/etc/machine-id \
+  -v /run/systemd/sessions:/run/systemd/sessions:ro \
   -e "DN_API_KEY=abcdef-12345-bcfead-43312-bbbaaa-123" \
   -e "DN_SONARR_0_URL=http://localhost:8989" \
   -e "DN_SONARR_0_API_KEY=kjsdkasjdaksdj" \
@@ -265,11 +301,25 @@ GPU snapshots run `nvidia-smi` on the host. The client does **not** use the CUDA
 1. Use the CUDA image: `golift/notifiarr:cuda` (same on `ghcr.io/notifiarr/notifiarr`). Alpine `latest` is not recommended (`nvidia-smi` is a glibc binary). The plain `:ubuntu` image does not set `NVIDIA_VISIBLE_DEVICES`.
 1. Pass the GPU into the container. Do not install CUDA inside the image.
 
+Ubuntu 24.04 LTS and earlier, Unraid, and other hosts with `/var/run/utmp`:
+
 ```bash
 docker run --name Notifiarr -h notifiarr --restart unless-stopped \
     --gpus all --privileged -p 5454:5454 \
     -v /path/to/notifiarrconfig/:/config \
     -v /etc/machine-id:/etc/machine-id \
+    -v /var/run/utmp:/var/run/utmp \
+    golift/notifiarr:cuda
+```
+
+Ubuntu 25.04 and later, including 26.04 LTS, and Debian 13:
+
+```bash
+docker run --name Notifiarr -h notifiarr --restart unless-stopped \
+    --gpus all --privileged -p 5454:5454 \
+    -v /path/to/notifiarrconfig/:/config \
+    -v /etc/machine-id:/etc/machine-id \
+    -v /run/systemd/sessions:/run/systemd/sessions:ro \
     golift/notifiarr:cuda
 ```
 
