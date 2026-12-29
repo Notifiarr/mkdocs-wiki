@@ -44,7 +44,6 @@ Keyword-triggered message cleanup in Discord channels.
 - Restrict to specific channels or allow in all channels
 - Restrict to specific roles or allow any role
 - Notification color customization
-- Optional: Disable role permission response
 
 ### Threading
 
@@ -133,6 +132,7 @@ Automatically archive stale threads.
 - Customize the archive message
 - Select which channels to monitor
 - Restrict to specific roles
+- Optional: Disable role permission response
 
 ### Spam Trap
 

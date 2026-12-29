@@ -14,9 +14,9 @@ By sending them through this integration you can keep track of how many it has s
 
 ```jsonc
 notification: {
-    update: false, // Optional (Bool) - This is used to update an existing message with the same id, true will update existing & false will always post new
+    update: false, // Optional (Bool) - true edits the last message sent with the same name, false always posts a new one
     name: "Local App", // Required (Str) - This is the name of the custom app/script, should be unique
-    event: "0" // Optional (Str) - This is used to pass a unique id for this notification if necessary
+    event: "0" // Optional (Str) - Text shown after the name, as "name - event"
 },
 discord: {
     color: "", // Optional (Str) - The color you want to use for the notification, 6 digit HTML color code
@@ -49,6 +49,13 @@ discord: {
     }
 }
 ```
+
+Limits:
+
+- Title: 256 characters
+- Description and footer: 1,500 characters each
+- Fields: 25
+- The whole `discord` object: 6,000 characters as JSON
 
 ## Payload Example 1
 
@@ -219,7 +226,7 @@ $payload = @{
         Write-Host "Notification sent successfully!" -ForegroundColor Green
     } else {
         Write-Warning "Failed to send notification."
-        Write-Host "Response: $($response.result.details)"
+        Write-Host "Response: $($response.details.response)"
     }
 ```
 
@@ -344,7 +351,7 @@ function Send-NotifiarrPassthroughNotification {
     The description text of the notification embed. Supports Discord markdown formatting.
 
     .PARAMETER Event
-    A unique event ID for the notification. Used for message deduplication or tracking.
+    Text shown after the app name in the notification.
 
     .PARAMETER Footer
     The footer text to display at the bottom of the notification embed.
@@ -372,7 +379,7 @@ function Send-NotifiarrPassthroughNotification {
     The title of the notification embed.
 
     .PARAMETER Update
-    Whether to update an existing message with the same ID instead of sending a new one. Defaults to $false.
+    Whether to edit the last message sent with the same AppName instead of posting a new one. Defaults to $false.
 
     .PARAMETER WebhookUrl
     The API endpoint URL to send the notification to. Must be a valid HTTP/HTTPS URL.
@@ -614,13 +621,13 @@ function Send-NotifiarrPassthroughNotification {
                 # Process the API response and update result object
                 if ($response.result -ne 'success') {
                     $result.Status = $false
-                    $result.Message = "Failed to send notification: $($response.reason)"
+                    $result.Message = "Failed to send notification: $($response.details.response)"
                     $result.ErrorDetail = $response | ConvertTo-Json -Compress
                     Write-Warning "$($MyInvocation.MyCommand.Name) - Failed to send notification."
                 }
                 else {
                     $result.Status = $true
-                    $result.Message = $response.details
+                    $result.Message = $response.details.response
                     Write-Verbose "$($MyInvocation.MyCommand.Name) - Notification sent successfully."
                 }
             }

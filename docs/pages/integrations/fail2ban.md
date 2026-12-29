@@ -27,9 +27,14 @@
 ### Integration Settings
 
 - `Show IP Map` - Display a map for the banned IP address in the notification
-- `Unban Command` - The command to execute when unbanning an IP (default: `fail2ban-client unban {ip}`)
 
 Each trigger has customizable notification color, pings, and layout options.
+
+The `Ban` trigger also has:
+
+- `Protocol` - Show the jail protocol in the notification
+- `Port` - Show the jail port in the notification
+- `Unban command` - The command to execute when unbanning an IP (default: `fail2ban-client unban {ip}`)
 
 ---
 

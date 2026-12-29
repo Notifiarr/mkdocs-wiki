@@ -17,10 +17,10 @@ MDBList is a 3rd party service that allows you to curate lists of shows and movi
 
 ## Trigger options
 
-- `List Add` - Receive a notification when MDBList sends a new list to add to the starr apps
-- `List Updates` - Receive a notification when MDBList sends an updated list to add to the starr apps
-- `Add Movie` - Receive a notification when a movie is added from the MDBList website
-- `Add Show` - Receive a notification when a show is added from the MDBList website
+- `Add list` - Receive a notification when MDBList sends a new list to add to the starr apps
+- `List updates` - Receive a notification when MDBList sends an updated list to add to the starr apps
+- `Add movie` - Receive a notification when a movie is added from the MDBList website
+- `Add show` - Receive a notification when a show is added from the MDBList website
 
 Each trigger has notification color and notification ping settings.
 
@@ -28,7 +28,7 @@ Each trigger has notification color and notification ping settings.
 
 1. From within the Notifiarr website add the MDBList integration
 2. Configure your Discord channels
-3. Enable the triggers you want (e.g. `Add Movie` and `Add Show`) by enabling the toggles as shown below.
+3. Enable the triggers you want (e.g. `Add movie` and `Add show`) by enabling the toggles as shown below.
 
 ![mdblist-movieaddtoggle.jpg](../../assets/screenshots/integrations/mdblist/mdblist-movieaddtoggle.jpg)
 
@@ -77,7 +77,7 @@ Settings for adding MDBList lists to Sonarr.
 - `Enable Automatic Add` - Automatically add items from lists
 - `Add Series Monitored` - Add series as monitored
 - `Search on Add` - Search for series when added
-- `Season Monitoring` - All Seasons, Latest Season, Future Seasons, or None
+- `Season Monitoring` - All or None
 - `Season Type` - Daily, Standard, or Anime
 - `Quality Profile` - Quality profile to use from Sonarr
 - `Root Folder` - Root folder path from Sonarr

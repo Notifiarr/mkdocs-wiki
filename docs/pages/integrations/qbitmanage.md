@@ -51,7 +51,7 @@ Click the **cog icon** to open the configuration options for Qbit Manage.
 
 Each trigger has its own configuration options:
 
-1. Notification color selector per trigger
+1. Notification color selector per trigger (except Error)
 2. Notification pings per trigger
 3. Poster and Background/Banner display options (where applicable)
 
@@ -59,12 +59,15 @@ Each trigger has its own configuration options:
 
 ## Instructions
 
-1. In your qBit Manage configuration, add the Notifiarr webhook:
+1. In your qBit Manage configuration, add your API key and send the events you want to Notifiarr:
 
     ```yaml
+    notifiarr:
+      apikey: YOUR_API_KEY
     webhooks:
-      notifiarr:
-        apikey: YOUR_API_KEY
+      error: notifiarr
+      run_start: notifiarr
+      run_end: notifiarr
     ```
 
 2. Enable the triggers you want on the Notifiarr website

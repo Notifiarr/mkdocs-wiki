@@ -20,7 +20,7 @@
 ### Triggers
 
 - `Movie Added` - Receive a notification when media is added to Radarr
-- `Grab` - Receive a notification when media is initially grabbed (RSS or manual)
+- `Grab` - Receive a notification when media is initially grabbed (RSS or manual). Can delete the grab message after import. Patrons can turn on Stop grab loops to unmonitor media stuck in a grab loop
 - `Imported` - Receive a notification when media **new** is successfully imported
 - `Upgrade` - Receive a notification when **upgraded** media is successfully imported
 - `Deleted` - Be notified when media is deleted
@@ -33,7 +33,7 @@
     `username` and `password` in addition to the API key when Radarr has authentication
     enabled. See [Backup Corruption Checks](../client/afterInstall.md#backup-corruption-checks).
 
-- `Failed` - Custom notification type based on previous grabs. If the system detects a grab for the same media with the same quality or better before the previous one was imported then it will set the previous one as failed
+- `Failed` - Custom notification type based on previous grabs. If the system detects a grab for the same media at the same resolution before the previous one was imported then it will set the previous one as failed
 - `Health Check` - Receive a notification when the application reports an issue
 - `Health Restored` - Receive a notification when a health issue is resolved
 
@@ -62,6 +62,7 @@ Click the **cog icon** to open the configuration options for Radarr.
 7. Set a daily overview of radarr and a set time of day
 8. Send notifications with selected ratings (considered 'adult') to another channel
 9. Use this to remove `forced` instances.
+10. `Tag exclusion` - Skip notifications for matching tags, by regex
 
 ---
 
@@ -82,9 +83,9 @@ grabbed example             |  update example
 
 ## Errors
 
-### 400 Bad Request
+### No notification arrives
 
-Check and ensure you have a Grab or Download channel configured for Radarr
+Check that a channel is set for that trigger. Radarr does not show an error when the channel is missing.
 
 #### 401 Unauthorized
 

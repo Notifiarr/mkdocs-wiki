@@ -16,7 +16,7 @@
     - `Declined` - Receive a notification when a request is declined
     - `Available` - Receive a notification when requested media becomes available
     - `Failed` - Receive a notification when a request fails
-    - `Issues` - Receive a notification when an issue is created or commented on
+    - `Issues` - Receive a notification when an issue is created, resolved, commented on, or reopened
 1. Channel
     - Pick the channel for each trigger's notifications
 

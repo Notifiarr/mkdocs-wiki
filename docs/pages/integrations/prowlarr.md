@@ -8,9 +8,9 @@
 ![trigger-channels.png](../../assets/screenshots/integrations/prowlarr/trigger-channels.png)
 
 - `Update Notifications` - Notification for prowlarr updates available
-- `Health Notifications` - Notification for health errors
+- `Health Notifications` - Notification for health errors. You can exclude messages with a regex
 - `Health Restored` - Notification for health status restored to normal
-- `Grab Notifications` - Notification for grabs
+- `Grab Notifications` - Notification for grabs. You can choose API grabs, manual grabs, or both
 - `Database Backup` - Notification for when backups occur
 - `Database Corrupt` - Notification for corrupted database
 

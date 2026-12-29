@@ -10,13 +10,13 @@
 
 ![trigger-channels.png](../../assets/screenshots/integrations/whisparr/trigger-channels.png)
 
-- `Grab` - Notifications for grabs that occur
+- `Grab` - Notifications for grabs that occur. Can delete the grab message after import
 - `Import` - Notifications for when media is imported
 - `Upgrade` - Notifications for media upgrades
 - `Site added` - Notifications for when something new is added to the database that was not there before, so it can be searched for and grabbed
 - `Site deleted` - Notifications for when media is deleted
 - `Updates` - Notifications for system updates
-- `Health Check` - Notifications for health checks
+- `Health Check` - Notifications for health checks. You can exclude messages with a regex
 - `Health Restored` - Notifications for health restored to normal
 
 ---
