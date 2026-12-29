@@ -14,7 +14,7 @@
 
 ### 1. Triggers
 
-- `Grab` - Receive a notification when media is initially grabbed (RSS or manual). Can delete the grab message after import
+- `Grab` - Receive a notification when media is initially grabbed (RSS or manual). Can delete the grab message after import. Patrons can turn on Stop grab loops to unmonitor media stuck in a grab loop
 - `Imported` - Receive a notification when media **new** is successfully imported
 - `Upgrade` - Receive a notification when **upgraded** media is successfully imported
 - `Series Added` - Receive a notification when a series is added
