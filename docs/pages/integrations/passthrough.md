@@ -149,10 +149,21 @@ import subprocess
 
 NOTIFIARR_PY = '/path/to/notifiarr.py'
 
-....
+inline_fields = [{'Site': 'example.com'}, {'Status': '404'}]
+single_fields = [{'URL': 'https://example.com/missing'}]
 
-webhook = "python " + NOTIFIARR_PY + " -e \" Errors\" -c 631827062348512345 -m \"FFA500\" -t \"Error ("+ str(counter) +"/"+ str(totalErrors) +")\" -b \"URLs found with errors\" -g \"" + json.dumps(inlineFields).replace('"', r'\"') + "\" -f \"" + json.dumps(singleFields).replace('"', r'\"') + "\" -a \"https://notifiarr.com/images/logo/notifiarr.png\" -z \"Passthrough Integration\""
-subprocess.call(webhook)
+subprocess.run([
+    'python', NOTIFIARR_PY,
+    '-e', 'Errors',
+    '-c', '735481457153277994',
+    '-m', 'FFA500',
+    '-t', 'Error (1/3)',
+    '-b', 'URLs found with errors',
+    '-g', json.dumps(inline_fields),
+    '-f', json.dumps(single_fields),
+    '-a', 'https://notifiarr.com/images/logo/notifiarr.png',
+    '-z', 'Passthrough Integration'
+], check=True)
 ```
 
 ## Powershell Example Usage

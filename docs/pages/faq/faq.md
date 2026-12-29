@@ -62,7 +62,7 @@ The site marks these as `Client Used: Yes, Required: No` on the Manage Integrati
 
 - Open the [Client Settings](../website/clientConfig.md) on the site and expand the **Starr** section to set the notify times.
 
-- It will notify once when it thinks it is stuck and then update the existing message every 5 minutes until it is imported so you can see the amount of time it is stuck and why. Messages go to the shared `Errors` channel.
+- It will notify once when it thinks it is stuck and then update the existing message every 5 minutes until it is imported so you can see the amount of time it is stuck and why. Messages go to each app's `Stuck` channel.
 
 - If you want the notifications to stop coming for a specific item, click the `Acknowledge` link in the notification. This is useful if something has a low amount of peers for example so it could take some time to complete it.
 
@@ -134,4 +134,4 @@ If session info is missing from notifications or the sessions notification is no
 | 5 | 10 | 40 | Clients | Clients per account |
 | 10 | 20 | 40 | Network | Monitors |
 | 3 | 5 | 10 | Discord App | Reminders |
-| 1 | 2 | Unlimited | Notifiers | Active platforms |
+| 1 | 2 | 5 | Notifiers | Active platforms |

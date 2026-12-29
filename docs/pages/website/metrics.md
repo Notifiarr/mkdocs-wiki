@@ -1,6 +1,6 @@
 # Metrics
 
-The Metrics page shows notification leaderboards across all Notifiarr users. Only users who visited the site in the last 90 days are ranked.
+The Metrics page shows notification leaderboards across all Notifiarr users. Only users who visited the site in the last 180 days are ranked.
 
 ![metrics.png](../../assets/screenshots/website/metrics.png)
 

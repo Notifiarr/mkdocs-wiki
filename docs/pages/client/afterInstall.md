@@ -257,12 +257,12 @@ To inspect a backup, the client downloads the backup `.zip` from the app's **web
 enabled, that download requires a logged-in session, so an **API key alone is not
 enough**: you must also provide the app's login `username` and `password`.
 
-!!! warning "authenticating as user \"\" failed"
+!!! warning "authenticating as user '' failed"
     If the username and password are missing when authentication is enabled, the
     corruption check fails with:
 
     ```text
-    authenticating as user "" failed: you may need to set a username and password to download backup files
+    authenticating as user '' failed: you may need to set a username and password to download backup files
     ```
 
 Set the credentials either way:

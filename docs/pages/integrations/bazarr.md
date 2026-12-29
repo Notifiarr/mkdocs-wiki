@@ -27,7 +27,7 @@
 
 ### Channel
 
-- Bazarr shares the *arr channel unless Granular Setup is used, clicking the link on the site will move to the channel setup location.
+- Bazarr uses its own `Info` channel. Granular Setup can give each Bazarr instance a different channel. Clicking the link on the site will move to the channel setup location.
 
 ---
 
