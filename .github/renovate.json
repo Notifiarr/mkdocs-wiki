@@ -5,6 +5,7 @@
     "default:automergeDigest",
     "helpers:pinGitHubActionDigestsToSemver"
   ],
+  "labels": ["dependencies"],
   "minimumReleaseAge": "7 days",
   "internalChecksFilter": "strict",
   "platformAutomerge": true,
