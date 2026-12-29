@@ -18,13 +18,13 @@ Create custom keyword-triggered responses. When a user types the keyword in a mo
 
 ### Movie Info
 
-Look up movie information using a keyword. Requires Radarr configured on the client.
+Look up movie information using a keyword.
 
 - Example: `!movie the batman` - Returns information about the movie
 
 ### Series Info
 
-Look up series information using a keyword. Requires Sonarr configured on the client.
+Look up series information using a keyword.
 
 - Example: `!show vikings` - Returns information about the series
 
@@ -59,7 +59,7 @@ Use `!simonsays` in any monitored channel to get a list of available commands. C
 ## Instructions
 
 1. Navigate to the Simon Says integration on the Notifiarr website
-2. Select the action type (Generic, Movie, Series, or GitHub)
+2. Select the action type (Generic, Movie info, Series info, or Github)
 3. Configure the keyword, channels, roles, and response
 4. Save the action
 5. Test by typing the keyword in a monitored Discord channel

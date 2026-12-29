@@ -36,7 +36,7 @@
 | Multiple preset naming conventions | ✅ | ✅ |
 | Notifications | ✅ | ✅ |
 | <center><b>Extras</b></center> | | |
-| Access to community sync<br>-- Upload your own formats for public/private use | ✅ | ✅ |
+| Access to community sync (nightly only)<br>-- Upload your own formats for public/private use | ✅ | ✅ |
 | Instant sync when TRaSH updates | | ✅ |
 | Jump to top of the queue | | ✅ |
 | Trigger a sync from Discord | | ✅ |

@@ -23,7 +23,7 @@
 - `Imported` - Receive a notification when media **new** is successfully imported
 - `Updates` - Receive a notification when the application updates
 - `Upgrade` - Receive a notification when **upgraded** media is successfully imported
-- `Health Check` - Receive a notification when the application reports an issue
+- `Health Check` - Receive a notification when the application reports an issue. You can exclude messages with a regex
 - `Health Restored` - Receive a notification when a health issue is resolved
 - `Database Backup` - Receive a notification when a backup occurs
 - `Database Corrupt` - Monitor backups for corruption and size loss
@@ -66,9 +66,9 @@ here is a example if we enable all notification fields under the `grab` trigger
 
 ### Errors
 
-#### 400 Bad Request
+#### No notification arrives
 
-Check and ensure you have a Grab or Download channel configured for Lidarr
+Check that a channel is set for that trigger. Lidarr does not show an error when the channel is missing.
 
 #### 401 Unauthorized
 

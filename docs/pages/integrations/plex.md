@@ -39,6 +39,7 @@ Reaction example:
     - Delete and unmonitor features require valid Radarr/Sonarr connections in the local client
     - Rating, New Item, Scrobble, New Devices, Db Backup, and Db Corruption triggers require the Plex Pass for webhooks
     - Finished uses the client to track the Plex API; do not use with Scrobble enabled
+    - Play, Resume, Finished, and Scrobble can be limited to season finales. Movies are not affected.
 
 ## Integration Settings Menu
 

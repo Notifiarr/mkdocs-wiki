@@ -60,7 +60,7 @@ on_success: break
 ![configuration-options.png](../../assets/screenshots/integrations/crowdsec/configuration-options.png)
 
 1. Click the `Customize` toggle to show all available options for the `Ban` trigger
-2. All available `notification fields`
+2. All available `notification fields`, such as `Target domain`
 3. Use this to ping a role/user when a ban occurs
 4. `Show a map for the IP` - include a geo-located map image of the offending IP in the notification
 

@@ -11,12 +11,12 @@
 
 ### Triggers
 
-- `Grab` - Receive a notification when media is initially grabbed (RSS or manual)
+- `Grab` - Receive a notification when media is initially grabbed (RSS or manual). Can delete the grab message after import
 - `Imported` - Receive a notification when media **new** is successfully imported
 - `Updates` - Receive a notification when the application updates
 - `Upgrade` - Receive a notification when **upgraded** media is successfully imported
 - `Author Added` - Receive a notification when an author is added
-- `Health Check` - Receive a notification when the application reports an issue
+- `Health Check` - Receive a notification when the application reports an issue. You can exclude messages with a regex
 - `Database Backup` - Receive a notification when a backup occurs
 - `Database Corrupt` - Monitor backups for corruption and size loss
 - `Deleted` - Be notified when media is deleted
@@ -58,9 +58,9 @@ Click the **cog icon** to open the configuration options for Readarr.
 
 ### Errors
 
-#### 400 Bad Request
+#### No notification arrives
 
-Check and ensure you have a Grab or Download channel configured for Readarr
+Check that a channel is set for that trigger. Readarr does not show an error when the channel is missing.
 
 #### 401 Unauthorized
 

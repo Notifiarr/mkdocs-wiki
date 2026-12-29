@@ -14,7 +14,7 @@
 
 ### 1. Triggers
 
-- `Grab` - Receive a notification when media is initially grabbed (RSS or manual)
+- `Grab` - Receive a notification when media is initially grabbed (RSS or manual). Can delete the grab message after import
 - `Imported` - Receive a notification when media **new** is successfully imported
 - `Upgrade` - Receive a notification when **upgraded** media is successfully imported
 - `Series Added` - Receive a notification when a series is added
@@ -28,8 +28,8 @@
     `username` and `password` in addition to the API key when Sonarr has authentication
     enabled. See [Backup Corruption Checks](../client/afterInstall.md#backup-corruption-checks).
 
-- `Failed` - Custom notification type based on previous grabs. If the system detects a grab for the same media with the same quality or better before the previous one was imported then it will set the previous one as failed
-- `Health Check` - Receive a notification when the application reports an issue
+- `Failed` - Custom notification type based on previous grabs. If the system detects a grab for the same media at the same resolution before the previous one was imported then it will set the previous one as failed
+- `Health Check` - Receive a notification when the application reports an issue. You can exclude messages with a regex
 - `Health Restored` - Receive a notification when a health issue is resolved
 
 ### 2. Channels
@@ -63,6 +63,7 @@ Save
 4. Sends an overview once a day of your Sonarr history at your specified time
 5. Send notifications with selected ratings (considered 'adult') to another channel
 6. Options to remove `forced` from instances/indexer name
+7. `Tag exclusion` - Skip notifications for matching tags, by regex
 
 ## Examples
 
@@ -72,9 +73,9 @@ grabbed example             |  update example
 
 ### Errors
 
-#### 400 Bad Request
+#### No notification arrives
 
-- Check and ensure you have a Grab or Download channel configured for Sonarr (Test notifications try to use Grab, then Download to send, you can disable after the test if you want)
+- Check that a channel is set for that trigger. Sonarr does not show an error when the channel is missing. Test notifications use the Grab channel, then the Imported channel.
 - Ensure the webhook URL is accurate
 
 #### 401 Unauthorized

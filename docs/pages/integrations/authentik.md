@@ -39,7 +39,7 @@ Click the cog icon to open the configuration settings
 ![configuration.png](../../assets/screenshots/integrations/authentik/configuration.png)
 
 1. Enabling each `trigger field`, and using the `customize toggle` to drop down the `notification fields` for each trigger
-2. Choosing the color of the notification
+2. Choosing the color of the notification and who it pings
 
 ---
 

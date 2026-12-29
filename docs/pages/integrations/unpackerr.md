@@ -21,10 +21,10 @@ As a premium feature you may elect to have Unpackerr notifications automatically
 - `1:1 notifications (no updating)` - When enabled, each notification is a new message instead of updating the existing one
 - `Reactions` - Add a reaction emoji to matched Starr notifications
 - `Add Radarr packed releases to a CF` (Patron) - Automatically creates a Custom Format in Radarr for packed release groups
-    - `Radarr CF name` - Name for the custom format (default: Unpackerr Auto)
+    - `Radarr CF name` - Name for the custom format (enter a name; none is set by default)
     - `Radarr CF score` - Score to assign to the custom format
 - `Add Sonarr packed releases to a CF` (Patron) - Automatically creates a Custom Format in Sonarr for packed release groups
-    - `Sonarr CF name` - Name for the custom format (default: Unpackerr Auto)
+    - `Sonarr CF name` - Name for the custom format (enter a name; none is set by default)
     - `Sonarr CF score` - Score to assign to the custom format
 
 ## Reaction example

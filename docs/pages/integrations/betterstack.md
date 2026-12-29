@@ -13,7 +13,7 @@
     - `Started` - Sent when Better Stack detects an issue with a site you are monitoring
     - `Ack` (Acknowledged) - Sent when you mark the issue as acknowledged through Better Stack
     - `Resolved` - Sent when the site you are monitoring returns a successful response
-    - `Monitor changes` - Sent when a monitor configuration is changed
+    - `Monitor changes` - Sent when a monitor is created, deleted, updated, paused, or unpaused
 1. Channel
     - Pick a channel from your server to send these notifications
 
@@ -32,4 +32,4 @@ Click the **cog icon** to open the configuration options for Better Stack.
 1. Better Stack team id that is used to link the Incident in the notification
 
 !!! note
-    This integration sends a single notification for all triggers. After the first one is sent, the rest will update the existing notification in the chain.
+    Started, Ack, and Resolved share one notification. After the first one is sent, the rest update it. Monitor changes always sends a new notification. Turn on **1:1 notifications (no updating)** to send a new notification for every trigger.

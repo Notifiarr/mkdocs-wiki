@@ -89,7 +89,7 @@ Here you can select individual color schemes for each available trigger.
 
 ![status_page.png](../../assets/screenshots/integrations/network/status_page.png)
 
-1. `Status Page` - Enables a web page status overview of all your monitored items. Past events are also shown. (This requires the Status Page API key to be set on the Network integration)
+1. `Status Page` - Enables a web page status overview of all your monitored items. Past events are also shown. (This requires an API key for the Network integration. Generate one in your profile.)
 
 2. `Website Status` - Include current status of websites being tracked with the Website Status integration.
 

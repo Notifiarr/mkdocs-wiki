@@ -34,4 +34,6 @@ Click the **cog icon** to open the configuration options for website monitoring.
 4. Toggle active state on/off
 5. URL of the desired website
 6. Delete toggle "browser popup to confirm action"
-7. Reset all integration settings
+7. Clear the form. Saved websites do not change
+
+`Notify Time` sets how often to notify you until an incident is acknowledged or resolved. The default and the minimum are 5 minutes.

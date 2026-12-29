@@ -39,6 +39,12 @@ Click the **cog icon** to open the configuration options for Jellyfin.
 
 1. Notification content options that you can turn on/off to show in the notifications
 
+Integration settings:
+
+- `Split by Rating` - Send notifications with selected content ratings to a separate channel
+- `Unmonitor movies on finish` - Automatically unmonitor a movie after a user finishes watching (Patron feature, requires valid Radarr information in client)
+- `Unmonitor episodes on finish` - Automatically unmonitor an episode after a user finishes watching (Patron feature, requires valid Sonarr information in client)
+
 ### Notifiarr
 
 ![instructions.png](../../assets/screenshots/integrations/jellyfin/instructions.png)

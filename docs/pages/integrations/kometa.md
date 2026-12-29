@@ -33,7 +33,7 @@ In order to activate Notifiarr on Kometa, you need to edit the yml config file a
 
 ```yaml
 notifiarr:
-apikey: YOURKEY
+  apikey: YOURKEY
 ```
 
 Kometa is web-hook agnostic hence you need to instruct it where to send the webhooks. Inside the config file edit the following:
@@ -45,6 +45,7 @@ webhooks:
   run_start: notifiarr
   run_end: notifiarr
   changes: notifiarr
+  delete: notifiarr
 ```
 
 It’s always good to run a yml validator if you are not sure if your file will be a valid one. Then make sure to restart Kometa in order for new changes to take effect.

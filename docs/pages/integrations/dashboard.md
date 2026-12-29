@@ -20,6 +20,7 @@ The Dashboard supports the following applications, organized by category:
 - Radarr
 - Readarr
 - Sonarr
+- Sportarr
 
 ### Download Clients
 
