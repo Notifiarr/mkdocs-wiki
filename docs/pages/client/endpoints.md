@@ -134,7 +134,7 @@ These need the Plex integration. Use instance `1` for Plex.
 
 ### Starr app endpoints
 
-The client relays requests to your Radarr, Sonarr, Lidarr, Readarr, and Prowlarr instances. The paths follow `/api/{app}/{instance}/...`, for example `/api/radarr/1/qualityProfiles` or `/api/sonarr/1/rootFolder`. They cover adding and searching media, quality and release profiles, custom formats, naming, tags, root folders, and notifications. Prowlarr only supports notifications.
+The client relays requests to your Radarr, Sonarr, Lidarr, Readarr, Prowlarr, and Sportarr instances. The paths follow `/api/{app}/{instance}/...`, for example `/api/radarr/1/qualityProfiles` or `/api/sonarr/1/rootFolder`. They cover adding and searching media, quality and release profiles, custom formats, naming, tags, root folders, and notifications. Prowlarr only supports notifications.
 
 `POST /api/trash/{app}` retrieves custom format data from several instances of `radarr`, `sonarr`, `sportarr`, or `lidarr`.
 
