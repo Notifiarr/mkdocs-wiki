@@ -36,7 +36,7 @@ The Web UI sidebar is organized into two main sections:
 
 - **Configuration** - General settings including API key, bind address, URL base, SSL, logging, and system options. See [Configuration settings](#configuration-settings).
 - **Site Tunnel** - Manage the persistent websocket tunnel to notifiarr.com. Select primary and backup tunnels.
-- **Starr Apps** - Configure Radarr, Sonarr, Lidarr, Readarr, and Prowlarr instances.
+- **Starr Apps** - Configure Radarr, Sonarr, Lidarr, Readarr, Prowlarr, and Sportarr instances.
 - **Download Apps** - Configure Deluge, qBittorrent, rTorrent, SABnzbd, NZBGet, and Transmission.
 - **Media Apps** - Configure Plex and Tautulli.
 - **Snapshot Apps** - Configure MySQL and Nvidia GPU monitoring for snapshots.
@@ -49,7 +49,7 @@ The Web UI sidebar is organized into two main sections:
 
 Set each setting below in the Web UI under **Settings** > **Configuration**, in the config file, or as an environment variable.
 Environment variables start with `DN_` unless you change the prefix with `--prefix`.
-For `urlbase` and `upstreams`, see [Reverse Proxy](reverseProxy.md). For `ui_password` and log file paths, see [Install](install.md).
+For `urlbase` and `upstreams`, see [Reverse Proxy](reverseProxy.md). For `ui_password`, see [Set a password](afterInstall.md#set-a-password). For log file paths, see [Setup Log Files](afterInstall.md#setup-log-files).
 
 ##### Network
 
@@ -74,6 +74,8 @@ Set both `ssl_key_file` and `ssl_cert_file` to make the client listen with HTTPS
 
 | Config key | Environment variable | Default | Description |
 | :- | :- | :- | :- |
+| `debug` | `DN_DEBUG` | `false` | Write debug messages to the log |
+| `quiet` | `DN_QUIET` | `false` | Print nothing to the console. Always on for Windows |
 | `trace` | `DN_TRACE` | `false` | Log function entry and exit with request IDs. Use it for deep debugging. It is very verbose |
 | `max_body` | `DN_MAX_BODY` | `102400` | The most payload data, in bytes, that debug logging writes for a request. `0` means no limit |
 | `log_file_mb` | `DN_LOG_FILE_MB` | `5` | The size in megabytes at which a log file rotates |
@@ -87,6 +89,7 @@ Set both `ssl_key_file` and `ssl_cert_file` to make the client listen with HTTPS
 | :- | :- | :- | :- |
 | `client_name` | `DN_CLIENT_NAME` | System hostname | The name the client reports to Notifiarr.com as its hostname. Set it so a container rebuild does not create a new client. The client saves the system hostname here the first time it writes the config file |
 | `serial` | `DN_SERIAL` | `false` | Set to `true` to use fewer threads when polling apps. It spreads CPU use out and lowers memory use |
+| `apt` | `DN_APT` | `false` | Turn on the APT hook in the Debian and Ubuntu packages. It also needs the [Package Manager integration](../integrations/packagemanager.md) on Notifiarr.com |
 
 ### Insights
 

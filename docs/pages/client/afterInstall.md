@@ -149,13 +149,13 @@ You can usually just put the following content into `/etc/sudoers` or `/etc/sudo
 Make sure the 00-notifiarr file has the proper permissions needed `chmod 400 /etc/sudoers.d/00-notifiarr`.
 
 ```yml
-# Allows drive health monitoring on macOS, Linux/Docker and FreeBSD.
+# Allows drive health monitoring on macOS, Linux (non-Docker) and FreeBSD.
 notifiarr ALL=(root) NOPASSWD:/usr/sbin/smartctl *
 
 # Allows disk utilization monitoring on Linux (non-Docker).
 notifiarr ALL=(root) NOPASSWD:/usr/sbin/iotop *
 
-# Allows monitoring megaraid volumes on macOS, Linux/Docker and FreeBSD.
+# Allows monitoring megaraid volumes on macOS, Linux (non-Docker) and FreeBSD.
 # Rarely needed, and you'll know if you need this.
 notifiarr ALL=(root) NOPASSWD:/usr/sbin/MegaCli64 -LDInfo -Lall -aALL
 
@@ -215,8 +215,7 @@ Use at least 9 characters.
 | `webauth` | Turns off the login form and trusts your auth proxy. The proxy must send the `x-webauth-user` header |
 | `webauth:header-name` | The same, with a custom header such as `webauth:remote-user` |
 | `noauth` | Turns off authentication. Not recommended, and it needs `upstreams` set |
-| `disabled` | Turns the Web UI off |
-| Not set | The password is the API key |
+| Not set | Log in with your Notifiarr.com username or email address, and your Notifiarr.com password |
 
 The client encrypts a plain `password` or `username:password` value when it starts. Changing the password in the Web UI also encrypts it, which is the recommended way.
 
@@ -249,7 +248,7 @@ You may optionally add Services, HTTP and Debug log files. These are not strictl
 ### Backup Corruption Checks
 
 The client can monitor the scheduled database backups produced by your Starr apps
-(Lidarr, Prowlarr, Radarr, Readarr, Sonarr) for corruption and unexpected size loss.
+(Lidarr, Prowlarr, Radarr, Readarr, Sonarr, Sportarr) for corruption and unexpected size loss.
 Enable it per app with the **Database Corrupt** trigger. The check runs on a cron,
 every 5 hours by default (with a small random offset so all apps don't fire at once).
 

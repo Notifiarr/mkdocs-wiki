@@ -31,7 +31,7 @@ The stats table shows connection information for each tunnel socket:
 | -------- | ------------- |
 | **Socket** | The tunnel endpoint URL (highlighted if active) |
 | **Disconnects** | Number of disconnections since client start |
-| **Pool Size** | Connection pool size |
+| **Connection Pool Size** | Connection pool size |
 | **Connecting** | Number of connections being established |
 | **Idle** | Number of idle connections |
 | **Running** | Number of active connections |

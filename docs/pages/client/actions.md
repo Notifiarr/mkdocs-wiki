@@ -45,7 +45,7 @@ Actions include operations such as:
 - Syncing MDB lists
 - Syncing Starr profiles and custom formats, for all instances or per instance
 - Sending Radarr collection gaps
-- Storing the Radarr, Sonarr, Lidarr, and Readarr download queues for each instance
+- Storing the Radarr, Sonarr, Lidarr, Readarr, and Sportarr download queues for each instance
 - Sending cached stuck items and, for Patrons, cached downloading items
 - Running configured endpoints and commands
 - Uploading logs

@@ -61,7 +61,7 @@ When that host path is missing, Docker creates a directory in its place. The con
 1. Recreate the container.
 
 Snapshots hide the user count when neither utmp nor logind session files are available.
-On Ubuntu 25.04 and later, including 26.04 LTS, and Debian 13, mount `/run/systemd/sessions` read-only to restore Docker user counts.
+On Ubuntu 25.04 and later, including 26.04 LTS, and Debian 13, mount `/run/systemd/sessions` read-only to restore Docker user counts. This needs a client newer than v0.11.0.
 On Ubuntu 24.04 LTS and earlier, Unraid, and other hosts where `/var/run/utmp` is still a file, that mapping restores the count.
 
 ## Duplicate Clients
@@ -107,8 +107,7 @@ bunzip2 /path/to/notifiarr.conf.bz
 ### Fresh Installs
 
 !!! note "No local password on a new install"
-    A new config file leaves `ui_password` empty. When it is unset, the Web UI password is your API key.
-    You can also log in with your **Notifiarr.com email address and password**.
+    A new config file leaves `ui_password` empty. When it is unset, log in with your **Notifiarr.com username or email address, and your Notifiarr.com password**.
 
 ### Reset the Password
 

@@ -228,7 +228,7 @@ A sample docker compose file may be found
 Logged-in user counts need host session data. Use one of these mappings:
 
 - Ubuntu 24.04 LTS and earlier, Unraid, and other hosts where `/var/run/utmp` is a file: `-v /var/run/utmp:/var/run/utmp`
-- Ubuntu 25.04 and later, including 26.04 LTS, and Debian 13: `-v /run/systemd/sessions:/run/systemd/sessions:ro`
+- Ubuntu 25.04 and later, including 26.04 LTS, and Debian 13: `-v /run/systemd/sessions:/run/systemd/sessions:ro` (needs a client newer than v0.11.0)
 
 Those newer releases do not create `/run/utmp`. If a missing host path is mapped, Docker creates a directory there and the container can fail to start. See [troubleshooting](troubleshooting.md#docker-will-not-start-varrunutmp).
 
