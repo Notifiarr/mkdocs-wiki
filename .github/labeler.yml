@@ -1,0 +1,31 @@
+# Labels for actions/labeler, matched against the files a pull request changes
+client:
+  - changed-files:
+      - any-glob-to-any-file:
+          - docs/pages/client/**
+          - docs/assets/screenshots/client/**
+
+website:
+  - changed-files:
+      - any-glob-to-any-file:
+          - docs/pages/website/**
+          - docs/assets/screenshots/website/**
+
+integrations:
+  - changed-files:
+      - any-glob-to-any-file:
+          - docs/pages/integrations/**
+          - docs/assets/screenshots/integrations/**
+
+discord bot:
+  - changed-files:
+      - any-glob-to-any-file:
+          - docs/pages/discordbot/**
+
+ci:
+  - changed-files:
+      - any-glob-to-any-file:
+          - .github/workflows/**
+          - .github/labeler.yml
+          - scripts/**
+          - tests/**
