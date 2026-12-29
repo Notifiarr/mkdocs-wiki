@@ -24,7 +24,7 @@ Each file watcher instance has the following settings:
 
 !!! warning "Watching the client's own log"
     You can't point a watcher at the Notifiarr client's own log file; the
-    client silently ignores watch entries that target its own log paths.
+    client skips watch entries that target its own log paths and logs a message.
     Client errors already reach the website through the separate
     `client_error_log` event, so you don't need to watch the client log
     yourself.

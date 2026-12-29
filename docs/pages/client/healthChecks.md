@@ -37,7 +37,7 @@ Five check types are supported:
 
 - **HTTP URL Check** - Monitor a URL for reachability. Configure expected response codes, custom request headers, and SSL certificate validation.
 - **TCP Port Reachability** - Monitor a TCP port for connectivity using the `host:port` format.
-- **Process Check** - Monitor that a process is running (or not running). Can check process count (minimum and maximum), and detect restarts by monitoring PID changes.
+- **Process Check** - Monitor that a process is running (or not running). Can check process count (minimum and maximum), and detect restarts by finding a process younger than the check interval.
 - **ICMP Ping Check** - Ping a host or IP using ICMP. Requires giving the notifiarr binary capabilities on Linux: `sudo setcap cap_net_raw=+ep /usr/bin/notifiarr`. In Docker, enable privileged mode or set the capability.
 - **UDP Ping Check** - Ping a host or IP using UDP. On Linux, enable with: `sudo sysctl -w net.ipv4.ping_group_range="0 2147483647"`. Not available on Windows.
 
