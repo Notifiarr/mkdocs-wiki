@@ -3,8 +3,8 @@
 !!! info
     This integration lets you control Notifiarr with voice commands through an Amazon Alexa skill. Check Plex sessions, request movies and shows, get network status, and more.
 
-!!! warning "Not live yet"
-    The Alexa integration is not available on the Notifiarr website yet. This page describes how it will work.
+!!! warning "Beta"
+    The Alexa skill is marked **beta** on the Notifiarr website. Behavior and available commands may change.
 
 ---
 

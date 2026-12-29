@@ -42,7 +42,7 @@ ping origin-proxy.notifiarr.com
 
 The site marks these as `Client Used: Yes, Required: No` on the Manage Integrations page.
 
-- Alexa (not live yet, Sub)
+- Alexa (beta, Sub)
 - Discord App
 - Emby
 - Jellyfin
